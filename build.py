@@ -14,8 +14,8 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site"
 SITE = {
     "name": "Plant Reliability Notes",
     "tagline": "Practical maintenance and reliability guides for small and mid-sized plants",
-    "base_url": "https://aaronridgway.github.io/plant-reliability-notes",
-    "path_prefix": "/plant-reliability-notes",  # set to "" once a custom domain is live
+    "base_url": "https://guides.ridgwayresilience.com",
+    "path_prefix": "",  # custom domain serves from root
     "author": "Aaron Ridgway, Ridgway Resilience",
     "store": "https://ridgwayresilience.gumroad.com",
 }
