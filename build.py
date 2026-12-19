@@ -43,9 +43,9 @@ def page(title, desc, body, path, extra_head=""):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}">
 <style>{CSS}</style>{extra_head}</head><body>
-<header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="/maintenance-benchmark/">Benchmark</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p><p>Get one practical plant performance idea a week: <a href="{SITE['newsletter']}">subscribe to Plant Performance Weekly</a> (free). Or take the <a href="https://www.ridgwayresilience.com/pm-self-check">free PM program self-check (3 minutes)</a>.</p></div></footer>
+<footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p><p>Get one practical plant performance idea a week: <a href="{SITE['newsletter']}">subscribe to Plant Performance Weekly</a> (free). Or take the <a href="https://www.ridgwayresilience.com/pm-self-check">free PM program self-check (3 minutes)</a>, or <a href="/maintenance-benchmark/">benchmark your maintenance KPIs</a>.</p></div></footer>
 </body></html>"""
     return re.sub(r'href="/(?!/)', 'href="' + SITE["path_prefix"] + '/', out)
 
@@ -96,15 +96,23 @@ def main():
         posts.append((date, slug, meta))
     posts.sort(reverse=True)
     cards = "".join(f'<a class="card" href="/{s}/"><h3>{html.escape(m["title"])}</h3><p>{html.escape(m["description"])}</p></a>' for _, s, m in posts)
-    home = f"<h1>{SITE['name']}</h1><p>{SITE['tagline']}. Written by a maintenance and plant performance consultant, for maintenance leads, reliability engineers and plant managers who need something that works on Monday.</p>{cards}"
+    home = f"<h1>{SITE['name']}</h1><p>{SITE['tagline']}. Written by a maintenance and plant performance consultant, for maintenance leads, reliability engineers and plant managers who need something that works on Monday.</p><a class=\"card\" href=\"/maintenance-benchmark/\"><h3>Free tool: benchmark your maintenance KPIs</h3><p>Enter up to 8 KPIs and see how they compare with published targets, plus the one thing to fix first. 5 minutes, runs in your browser.</p></a>{cards}"
     (OUT / "index.html").write_text(page(SITE["name"] + ": maintenance and reliability guides", SITE["tagline"], home, "/"), encoding="utf-8")
     for slug in ("about", "disclosure", "privacy"):
         meta, body = parse(ROOT / "pages" / f"{slug}.md")
         md.reset()
         (OUT / slug).mkdir()
         (OUT / slug / "index.html").write_text(page(meta["title"], meta["description"], f"<h1>{html.escape(meta['title'])}</h1>" + rewrite_links(md.convert(body)), f"/{slug}/"), encoding="utf-8")
+    tools = []
+    for t in sorted((ROOT / "tools").glob("*.html")) if (ROOT / "tools").exists() else []:
+        raw = t.read_text(encoding="utf-8")
+        m = re.match(r"<!--\n(.*?)\n-->\n(.*)", raw, re.S)
+        meta = dict(l.split(": ", 1) for l in m.group(1).splitlines() if ": " in l)
+        (OUT / t.stem).mkdir()
+        (OUT / t.stem / "index.html").write_text(page(meta["title"], meta["description"], m.group(2), f"/{t.stem}/"), encoding="utf-8")
+        tools.append(t.stem)
     base = SITE["base_url"].rstrip("/")
-    urls = ["/"] + [f"/{s}/" for _, s, _ in posts] + ["/about/", "/disclosure/", "/privacy/"]
+    urls = ["/"] + [f"/{s}/" for s in tools] + [f"/{s}/" for _, s, _ in posts] + ["/about/", "/disclosure/", "/privacy/"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                      "".join(f"<url><loc>{base}{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")

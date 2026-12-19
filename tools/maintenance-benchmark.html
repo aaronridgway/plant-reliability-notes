@@ -1,0 +1,130 @@
+<!--
+title: Maintenance benchmark: how does your plant compare? (free, 5 minutes)
+description: Enter up to 8 maintenance KPIs (PM compliance, planned work, backlog, OEE and more) and see how they compare with published targets. Free, runs in your browser, nothing is sent.
+-->
+<style>
+.bm label{display:block;font-weight:600;margin:1.1rem 0 .2rem}
+.bm .hint{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.bm input,.bm select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;width:100%;max-width:260px;background:#fff}
+.bm .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 24px}
+.bm button{font:inherit;font-weight:700;padding:10px 18px;border-radius:6px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:1.2rem 10px 0 0}
+.bm .btnlink{display:inline-block;font-weight:700;padding:10px 18px;border-radius:6px;border:2px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;margin:1.2rem 10px 0 0}
+.bm button.alt{background:#fff;color:var(--accent)}
+.bm .res{margin-top:2rem}
+.bm .score{font-size:2.6rem;font-weight:800;color:var(--accent);line-height:1}
+.bm .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.bm .b0{background:#fde2e1;color:#8a1c17}.bm .b1{background:#fdf0d5;color:#7a5200}.bm .b2{background:#e3f1ff;color:#0b4a7a}.bm .b3{background:#dff3e4;color:#17602d}
+.bm .src{font-size:13px;color:var(--muted)}
+.bm pre{white-space:pre-wrap;background:#f3f5f7;border:1px solid var(--line);border-radius:6px;padding:10px;font-size:13px}
+</style>
+<h1>Maintenance benchmark: how does your plant compare?</h1>
+<p class="meta">By Aaron Ridgway, Ridgway Resilience · Free · About 5 minutes</p>
+<p>Enter the maintenance numbers you have. Leave blank anything you don't track (that tells you something too). You'll get a rating against published targets for each KPI, an overall score, and the one thing to fix first.</p>
+<p class="disclose"><strong>Honest note on the comparison.</strong> Today this compares your numbers with published targets and widely used rules of thumb, with the source shown for each. It is not yet a survey of plants like yours. We're building an anonymous Australian and New Zealand benchmark from sites that choose to share their numbers (see the end of the page). Nothing you type here leaves your browser unless you choose to email it.</p>
+
+<form class="bm" id="bm" onsubmit="return false">
+<div class="row">
+<div><label for="ind">Industry</label><select id="ind"><option value="">Choose</option><option>Food and beverage</option><option>Sugar and agri processing</option><option>Mining and minerals processing</option><option>Chemicals and plastics</option><option>Paper and packaging</option><option>Building materials</option><option>Water and utilities</option><option>Other manufacturing</option></select></div>
+<div><label for="reg">Location</label><select id="reg"><option value="">Choose</option><option>QLD</option><option>NSW</option><option>VIC</option><option>WA</option><option>SA</option><option>TAS</option><option>NT</option><option>ACT</option><option>New Zealand</option><option>Other</option></select></div>
+<div><label for="crew">Maintenance team size<span class="hint">Trades and techs, incl. contractors on site full time</span></label><select id="crew"><option value="">Choose</option><option>1 to 5</option><option>6 to 15</option><option>16 to 40</option><option>41 or more</option></select></div>
+</div>
+<div class="row">
+<div><label for="pmc">PM compliance (%)<span class="hint">PMs done on time / PMs due, last 3 months</span></label><input id="pmc" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="pw">Planned work (%)<span class="hint">Planned and scheduled hours / all maintenance hours</span></label><input id="pw" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="sc">Schedule compliance (%)<span class="hint">Scheduled hours completed / scheduled hours, weekly</span></label><input id="sc" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="bl">Ready backlog (weeks)<span class="hint">Ready-to-schedule hours / weekly crew hours</span></label><input id="bl" type="number" min="0" max="52" step="any" inputmode="decimal"></div>
+<div><label for="oee">OEE on the bottleneck (%)<span class="hint">Availability x Performance x Quality</span></label><input id="oee" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="rav">Maintenance cost (% of replacement asset value)<span class="hint">Annual maintenance spend / cost to replace the plant. Skip if unknown</span></label><input id="rav" type="number" min="0" max="50" step="any" inputmode="decimal"></div>
+<div><label for="ot">Overtime (% of maintenance hours)<span class="hint">Include callouts</span></label><input id="ot" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<div><label for="cmms">How work orders are managed</label><select id="cmms"><option value="">Choose</option><option value="0">Paper, whiteboard or memory</option><option value="1">Spreadsheet</option><option value="2">CMMS, partly used</option><option value="3">CMMS, all work goes through it</option></select></div>
+</div>
+<button type="button" id="go">Show my benchmark</button>
+</form>
+
+<div class="bm res" id="res" hidden></div>
+
+<h2>Where the targets come from</h2>
+<table><tr><th>KPI</th><th>Target used</th><th>Source and strength</th></tr>
+<tr><td>PM compliance</td><td>90% or more</td><td>Commonly cited target in SMRP-style metric guidance. Widely used, definitions vary by site.</td></tr>
+<tr><td>Planned work</td><td>80% or more</td><td>Commonly cited 80 to 90% for SMRP metric 5.3.1 (planned work). Surveys suggest most sites are well short: UpKeep's 2026 State of Maintenance report (214 respondents) says 75% remain reactive-dominated.</td></tr>
+<tr><td>Schedule compliance</td><td>85% or more</td><td>Practitioner rule of thumb from planning and scheduling practice. Not a single published standard.</td></tr>
+<tr><td>Ready backlog</td><td>2 to 4 weeks</td><td>Widely used planning guidance (for example Doc Palmer's Maintenance Planning and Scheduling Handbook). Rule of thumb.</td></tr>
+<tr><td>OEE</td><td>85% world class</td><td>The 85% world-class figure traces to Nakajima's TPM work. Real plants often sit far lower, so we rate 65 to 84% as solid.</td></tr>
+<tr><td>Maintenance cost / RAV</td><td>3% or less</td><td>SMRP best practice puts best in class under 3% of RAV. Varies a lot by industry and by how RAV is defined.</td></tr>
+<tr><td>Overtime</td><td>Under 10%</td><td>Practitioner rule of thumb. High overtime usually tracks high reactive work.</td></tr>
+<tr><td>Work order system</td><td>All work through a CMMS</td><td>Without work order history none of the other numbers can be trusted.</td></tr></table>
+<p class="src">Targets reviewed December 2026. If you know of a better published source for any of these, tell us and we'll update it.</p>
+
+<h2>Help build the Australian and New Zealand benchmark</h2>
+<p>Published targets tell you what good looks like. They don't tell you how a 12-person food plant in regional Queensland actually compares with its peers. We're collecting anonymous numbers from AU and NZ sites to answer that.</p>
+<ul>
+<li><strong>What you share:</strong> the numbers above, industry, state and team size. No company or site name needed.</li>
+<li><strong>What we publish:</strong> medians and quartiles only, once at least 30 sites have taken part. Any group with fewer than 5 sites is never shown.</li>
+<li><strong>What you get:</strong> the full benchmark report free, the day it's published.</li>
+</ul>
+<p>After you click "Show my benchmark", use the <strong>Email my numbers</strong> button. It opens an email with your numbers filled in, and nothing is sent until you press send. See our <a href="/privacy/">privacy policy</a>.</p>
+
+<script>
+(function(){
+var M=[
+ {id:'pmc',name:'PM compliance',unit:'%',band:function(v){return v>=90?3:v>=80?2:v>=65?1:0},
+  fix:'Cut or merge PMs nobody can explain, then load the rest at no more than about 80% of crew hours so they actually get done.',
+  link:['/preventive-maintenance-schedule/','How to build a PM schedule that gets done']},
+ {id:'pw',name:'Planned work',unit:'%',band:function(v){return v>=80?3:v>=60?2:v>=40?1:0},
+  fix:'Plan and kit the next week\'s jobs before Friday. Reactive work shrinks when the planned jobs are ready to start.',
+  link:['/maintenance-kpis/','Maintenance KPIs that drive improvement']},
+ {id:'sc',name:'Schedule compliance',unit:'%',band:function(v){return v>=85?3:v>=70?2:v>=50?1:0},
+  fix:'Freeze the weekly schedule with production on Thursday, and record why each missed job was missed.',
+  link:['/maintenance-kpis/','Maintenance KPIs that drive improvement']},
+ {id:'bl',name:'Ready backlog',unit:' wks',band:function(v){return (v>=2&&v<=4)?3:((v>=1&&v<2)||(v>4&&v<=6))?2:(v>6&&v<=10)?1:0},
+  fix:'Purge dead work orders, then size the backlog in hours. Under 2 weeks starves planning, over 6 means the crew can\'t keep up.',
+  link:['/maintenance-kpis/','Maintenance KPIs that drive improvement']},
+ {id:'oee',name:'OEE (bottleneck)',unit:'%',band:function(v){return v>=85?3:v>=65?2:v>=50?1:0},
+  fix:'Split the OEE gap into the six big losses on the bottleneck and attack the biggest one. Minor stops are usually under-recorded.',
+  link:['/six-big-losses/','The six big losses explained']},
+ {id:'rav',name:'Maintenance cost / RAV',unit:'%',band:function(v){return v<=3?3:v<=5?2:v<=8?1:0},
+  fix:'Split spend into planned and breakdown. Breakdown work typically costs several times more per job than the same job planned.',
+  link:['/maintenance-kpis/','Maintenance KPIs that drive improvement']},
+ {id:'ot',name:'Overtime',unit:'%',band:function(v){return v<10?3:v<15?2:v<25?1:0},
+  fix:'Tag every callout to an asset for a month. The top three assets usually account for most of the overtime.',
+  link:['/mtbf-mttr-how-to-calculate/','MTBF and MTTR for your bad actors']},
+ {id:'cmms',name:'Work order system',unit:'',sel:true,band:function(v){return v},
+  fix:'Get every job, including breakdowns, onto a work order with a failure code. Every other KPI depends on it.',
+  link:['/choosing-a-cmms-small-plant/','Choosing a CMMS for a small plant']}
+];
+var LBL=['Well short','Developing','Good','Best practice'];
+var CMMSL=['Paper or memory','Spreadsheet','CMMS, partly used','CMMS, all work'];
+function val(id){var e=document.getElementById(id);if(e.value==='')return null;var n=parseFloat(e.value);return isNaN(n)?null:n}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('go').addEventListener('click',function(){
+ var rows=[],pts=0,n=0,worst=null,missing=[];
+ M.forEach(function(m){
+  var v=val(m.id);
+  if(v===null){missing.push(m.name);return}
+  var b=m.band(v);pts+=b;n++;
+  if(worst===null||b<worst.b)worst={m:m,b:b};
+  rows.push('<tr><td>'+m.name+'</td><td>'+(m.sel?CMMSL[v]:esc(v)+m.unit)+'</td><td><span class="pill b'+b+'">'+LBL[b]+'</span></td></tr>');
+ });
+ var r=document.getElementById('res');r.hidden=false;
+ if(n===0){r.innerHTML='<p><strong>Enter at least one number.</strong> If you can\'t find any of these, that is the finding: start with work orders and PM compliance.</p>';return}
+ var score=Math.round(pts/(n*3)*100);
+ var h='<h2>Your result</h2><p class="score">'+score+'/100</p><p class="src">Based on '+n+' of 8 KPIs. 100 means every KPI you entered meets the published target.</p>';
+ h+='<table><tr><th>KPI</th><th>Yours</th><th>Rating</th></tr>'+rows.join('')+'</table>';
+ if(missing.length>=3)h+='<p><strong>You left '+missing.length+' KPIs blank</strong> ('+missing.join(', ')+'). Plants that can\'t measure these usually can\'t manage them yet. Pick two to start tracking this month.</p>';
+ if(worst&&worst.b<3)h+='<div class="cta"><strong>Fix first: '+worst.m.name+'.</strong> '+worst.m.fix+' Read: <a href="'+worst.m.link[0]+'">'+worst.m.link[1]+'</a>.</div>';
+ else h+='<div class="cta"><strong>Everything you entered meets the target.</strong> Check the definitions match your CMMS, then look at the blanks.</div>';
+ h+='<div class="cta"><strong>Want a second opinion on the numbers behind this?</strong> The <a href="https://www.ridgwayresilience.com/pm-report">PM Health Check</a> is a fixed-price review of your CMMS export by a maintenance consultant, with a written report. Or get one practical fix a week in <a href="https://ridgwayresilience.substack.com">Plant Performance Weekly</a> (free).</div>';
+ var body='Maintenance benchmark submission v1\n';
+ [['Industry','ind'],['Location','reg'],['Team size','crew']].forEach(function(p){body+=p[0]+': '+(document.getElementById(p[1]).value||'-')+'\n'});
+ M.forEach(function(m){var v=val(m.id);body+=m.name+': '+(v===null?'-':(m.sel?CMMSL[v]:v))+'\n'});
+ body+='Score: '+score+'/100 ('+n+' KPIs)\n\nI agree to these numbers being used, anonymously and only in aggregate, for the AU/NZ maintenance benchmark. Please send me the report when it is published.\n';
+ var href='mailto:admin@ridgwayresilience.com?subject='+encodeURIComponent('Maintenance benchmark submission')+'&body='+encodeURIComponent(body);
+ h+='<h2>Add your numbers to the AU/NZ benchmark</h2><p>Opens your email app with the numbers below filled in. Nothing is sent until you press send. Edit out anything you'd rather not share. If you only want the report and don't want your numbers included, say so in the email.</p>';
+ h+='<a class="btnlink" href="'+href+'">Email my numbers</a><button type="button" class="alt" id="cp">Copy my numbers</button>';
+ h+='<p class="src">No email app? Copy the text and send it to admin@ridgwayresilience.com.</p><pre id="pre">'+esc(body)+'</pre>';
+ r.innerHTML=h;
+ document.getElementById('cp').addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(body).then(function(){document.getElementById('cp').textContent='Copied'})});
+ r.scrollIntoView({behavior:'smooth'});
+});
+})();
+</script>
