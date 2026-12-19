@@ -18,6 +18,8 @@ SITE = {
     "path_prefix": "",  # custom domain serves from root
     "author": "Aaron Ridgway, Ridgway Resilience",
     "store": "https://ridgwayresilience.gumroad.com",
+    "newsletter": "https://ridgwayresilience.substack.com",
+    "linelog": "https://linelog.ridgwayresilience.com",
 }
 AFF = json.loads((ROOT / "affiliate_links.json").read_text()) if (ROOT / "affiliate_links.json").exists() else {}
 
@@ -41,7 +43,7 @@ def page(title, desc, body, path, extra_head=""):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}">
 <style>{CSS}</style>{extra_head}</head><body>
-<header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="{SITE['store']}">Templates</a><a href="/about/">About</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p></div></footer>
 </body></html>"""
@@ -84,7 +86,8 @@ def main():
         art = f"""<article><h1>{html.escape(meta['title'])}</h1><p class="meta">By {SITE['author']} · {d}</p>
 <p class="disclose">This guide may contain affiliate links. If you buy through them we may earn a commission at no extra cost to you. Links to our own templates are marked as ours. <a href="/disclosure/">How we make money</a>.</p>
 {content}
-<div class="cta"><strong>Want the templates?</strong> The <a href="{SITE['store']}/l/plant-performance-toolkit">Plant Performance Toolkit</a> bundles our OEE calculator, PM schedule builder and shutdown planning pack. Excel, no macros.</div></article>"""
+<div class="cta"><strong>Want the templates?</strong> The <a href="{SITE['store']}/l/plant-performance-toolkit">Plant Performance Toolkit</a> bundles our OEE calculator, PM schedule builder and shutdown planning pack. Excel, no macros.</div>
+<div class="cta"><strong>One practical idea a week.</strong> <a href="{SITE['newsletter']}">Plant Performance Weekly</a> is a short email for maintenance and production leads: one problem, one fix you can try on Monday. Tracking OEE by shift? <a href="{SITE['linelog']}">LineLog</a> is a free downtime and OEE tracker for one line.</div></article>"""
         (OUT / slug).mkdir()
         (OUT / slug / "index.html").write_text(page(meta["title"], meta["description"], art, f"/{slug}/",
                                                     f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
