@@ -79,3 +79,5 @@ The [Shutdown and Turnaround Planning Pack](https://ridgwayresilience.gumroad.co
 - Order long-lead parts early and kit parts by job.
 - Plan the critical path by the hour and track it daily.
 - Review within two weeks and feed lessons into the next shutdown.
+
+Looking for shutdown crews or specialist trades in Mackay or the Bowen Basin? See the [shutdown and maintenance crews list](/contractors/shutdown-maintenance-crews/) in our free contractor finder.

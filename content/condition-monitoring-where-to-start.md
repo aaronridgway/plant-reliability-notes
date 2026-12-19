@@ -61,3 +61,5 @@ Electrical thermography means working near exposed live conductors with covers r
 - Oil analysis is the cheapest technique to start: sample your largest gearboxes and hydraulics quarterly.
 - Run fixed routes on your most critical assets, trend the data, and set alarm levels with a clear response.
 - Record what you find when you open the machine, to prove the value and grow the program.
+
+Would rather contract it out? The [reliability services finder](/contractors/condition-monitoring/) lists condition monitoring, thermography and NDT providers in Mackay and the Bowen Basin.

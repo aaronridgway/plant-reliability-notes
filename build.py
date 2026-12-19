@@ -8,6 +8,7 @@ starts with a key in that file is rewritten and marked rel="sponsored".
 import json, re, sys, shutil, datetime, html
 from pathlib import Path
 import markdown
+import contractors_build
 
 ROOT = Path(__file__).parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site"
@@ -43,7 +44,7 @@ def page(title, desc, body, path, extra_head=""):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{canon}">
 <style>{CSS}</style>{extra_head}</head><body>
-<header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="/contractors/">Contractors</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
 <main class="wrap">{body}</main>
 <footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p><p>Get one practical plant performance idea a week: <a href="{SITE['newsletter']}">subscribe to Plant Performance Weekly</a> (free). Or take the <a href="https://www.ridgwayresilience.com/pm-self-check">free PM program self-check (3 minutes)</a>.</p></div></footer>
 </body></html>"""
@@ -96,7 +97,7 @@ def main():
         posts.append((date, slug, meta))
     posts.sort(reverse=True)
     cards = "".join(f'<a class="card" href="/{s}/"><h3>{html.escape(m["title"])}</h3><p>{html.escape(m["description"])}</p></a>' for _, s, m in posts)
-    home = f"<h1>{SITE['name']}</h1><p>{SITE['tagline']}. Written by a maintenance and plant performance consultant, for maintenance leads, reliability engineers and plant managers who need something that works on Monday.</p>{cards}"
+    home = f"<h1>{SITE['name']}</h1><p>{SITE['tagline']}. Written by a maintenance and plant performance consultant, for maintenance leads, reliability engineers and plant managers who need something that works on Monday.</p>{cards}<div class='cta'><strong>Need a contractor in Mackay or the Bowen Basin?</strong> The <a href='/contractors/'>reliability services finder</a> lists condition monitoring, NDT, motor rewind, pump, hydraulic, conveyor and shutdown providers. Free listings.</div>"
     (OUT / "index.html").write_text(page(SITE["name"] + ": maintenance and reliability guides", SITE["tagline"], home, "/"), encoding="utf-8")
     for slug in ("about", "disclosure", "privacy"):
         meta, body = parse(ROOT / "pages" / f"{slug}.md")
@@ -104,12 +105,13 @@ def main():
         (OUT / slug).mkdir()
         (OUT / slug / "index.html").write_text(page(meta["title"], meta["description"], f"<h1>{html.escape(meta['title'])}</h1>" + rewrite_links(md.convert(body)), f"/{slug}/"), encoding="utf-8")
     base = SITE["base_url"].rstrip("/")
-    urls = ["/"] + [f"/{s}/" for _, s, _ in posts] + ["/about/", "/disclosure/", "/privacy/"]
+    c_urls, n_c = contractors_build.build(OUT, page, SITE)
+    urls = ["/"] + [f"/{s}/" for _, s, _ in posts] + ["/about/", "/disclosure/", "/privacy/"] + c_urls
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
                                      "".join(f"<url><loc>{base}{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     (OUT / "404.html").write_text(page("Page not found", "Page not found", '<h1>Page not found</h1><p><a href="/">Back to the guides</a></p>', "/404.html"), encoding="utf-8")
-    print(f"Built {len(posts)} articles into {OUT}")
+    print(f"Built {len(posts)} articles and {n_c} contractor listings into {OUT}")
 
 if __name__ == "__main__":
     main()
