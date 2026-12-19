@@ -57,6 +57,10 @@ Track PM compliance as completed on time (within a window, say 10% of the interv
 
 Look at the failures that happened despite PMs. For each, ask whether the PM should have caught it. Add tasks where it should have, and remove tasks that have never found anything in years of checks.
 
+## Check where your PM program stands
+
+Take the [free PM program self-check (3 minutes)](https://www.ridgwayresilience.com/pm-self-check). Ten questions, runs in your browser, no sign-up.
+
 ## Template
 
 Our [PM Schedule Builder](https://ridgwayresilience.gumroad.com/l/okrkkw) is an Excel workbook built around this method: criticality ranking, task library by asset, frequency and trade, and a 52 week labour loading view so you can see overloaded weeks before they happen.

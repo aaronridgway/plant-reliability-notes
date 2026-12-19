@@ -64,6 +64,10 @@ Within two weeks, hold a review:
 
 Feed the lessons straight into the next shutdown's scope register so they don't get lost.
 
+## Before the next shutdown
+
+Shutdown scope grows when routine PMs aren't working. The [free PM program self-check (3 minutes)](https://www.ridgwayresilience.com/pm-self-check) shows where yours stands.
+
 ## Template
 
 The [Shutdown and Turnaround Planning Pack](https://ridgwayresilience.gumroad.com/l/yyfoez) is an Excel pack that follows this timeline: scope register with challenge fields, job pack template, long-lead parts tracker, contractor register, daily progress tracker and a post-shutdown review.

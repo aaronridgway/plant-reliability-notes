@@ -61,6 +61,10 @@ Fifteen minutes, same time each week:
 4. Backlog weeks
 5. One action, one owner, one date
 
+## Check where your PM program stands
+
+The [free PM program self-check (3 minutes)](https://www.ridgwayresilience.com/pm-self-check) scores your PM compliance, planning and work order practices in ten questions.
+
 ## Tools
 
 A CMMS calculates most of these automatically once work orders are coded properly. See [choosing a CMMS for a small plant](/choosing-a-cmms-small-plant/). For PM compliance and labour loading before you have a CMMS, our [PM Schedule Builder](https://ridgwayresilience.gumroad.com/l/okrkkw) tracks them in Excel.

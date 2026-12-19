@@ -45,7 +45,7 @@ def page(title, desc, body, path, extra_head=""):
 <style>{CSS}</style>{extra_head}</head><body>
 <header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p><p>Get one practical plant performance idea a week: <a href="{SITE['newsletter']}">subscribe to Plant Performance Weekly</a> (free).</p></div></footer>
+<footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p><p>Get one practical plant performance idea a week: <a href="{SITE['newsletter']}">subscribe to Plant Performance Weekly</a> (free). Or take the <a href="https://www.ridgwayresilience.com/pm-self-check">free PM program self-check (3 minutes)</a>.</p></div></footer>
 </body></html>"""
     return re.sub(r'href="/(?!/)', 'href="' + SITE["path_prefix"] + '/', out)
 

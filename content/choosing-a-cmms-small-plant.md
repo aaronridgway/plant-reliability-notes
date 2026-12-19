@@ -75,6 +75,8 @@ Score each system 1 to 5 against these, and weight them. Mobile usability should
 
 ## Before you go live
 
+Not sure your PM program is ready to load? Take the [free PM program self-check (3 minutes)](https://www.ridgwayresilience.com/pm-self-check) first.
+
 Your CMMS is only as good as the PM program you load into it. If your PM schedule is a mix of OEM manuals and "we've always done it", sort that out first. Our [PM Schedule Builder](https://ridgwayresilience.gumroad.com/l/okrkkw) is an Excel workbook that structures tasks by asset, frequency and trade, balances labour hours across weeks, and exports in a layout most CMMS imports accept.
 
 ## Summary
