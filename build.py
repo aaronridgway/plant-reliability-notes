@@ -45,7 +45,7 @@ def page(title, desc, body, path, extra_head=""):
 <style>{CSS}</style>{extra_head}</head><body>
 <header><div class="wrap"><a class="brand" href="/">{SITE['name']}</a><nav><a href="/">Guides</a><a href="{SITE['store']}">Templates</a><a href="{SITE['newsletter']}">Newsletter</a><a href="/about/">About</a></nav></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+<footer><div class="wrap"><p>{SITE['name']} is written by {SITE['author']}. Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p><p>Get one practical plant performance idea a week: <a href="{SITE['newsletter']}">subscribe to Plant Performance Weekly</a> (free).</p></div></footer>
 </body></html>"""
     return re.sub(r'href="/(?!/)', 'href="' + SITE["path_prefix"] + '/', out)
 
@@ -87,7 +87,9 @@ def main():
 <p class="disclose">This guide may contain affiliate links. If you buy through them we may earn a commission at no extra cost to you. Links to our own templates are marked as ours. <a href="/disclosure/">How we make money</a>.</p>
 {content}
 <div class="cta"><strong>Want the templates?</strong> The <a href="{SITE['store']}/l/plant-performance-toolkit">Plant Performance Toolkit</a> bundles our OEE calculator, PM schedule builder and shutdown planning pack. Excel, no macros.</div>
-<div class="cta"><strong>One practical idea a week.</strong> <a href="{SITE['newsletter']}">Plant Performance Weekly</a> is a short email for maintenance and production leads: one problem, one fix you can try on Monday. Tracking OEE by shift? <a href="{SITE['linelog']}">LineLog</a> is a free downtime and OEE tracker for one line.</div></article>"""
+<div class="cta"><strong>One practical idea a week.</strong> <a href="{SITE['newsletter']}">Plant Performance Weekly</a> is a short email for maintenance and production leads: one problem, one fix you can try on Monday. Start with the free <a href="{SITE['newsletter']}/p/12-checks-that-show-where-your-plant">12 checks that show where your plant is losing money</a>.
+<iframe src="{SITE['newsletter']}/embed" width="100%" height="150" style="border:1px solid #EEE;background:white;max-width:480px;margin-top:10px" frameborder="0" scrolling="no" title="Subscribe to Plant Performance Weekly"></iframe>
+<p style="margin:8px 0 0">Tracking OEE by shift? <a href="{SITE['linelog']}">LineLog</a> is a free downtime and OEE tracker for one line.</p></div></article>"""
         (OUT / slug).mkdir()
         (OUT / slug / "index.html").write_text(page(meta["title"], meta["description"], art, f"/{slug}/",
                                                     f'<script type="application/ld+json">{ld}</script>'), encoding="utf-8")
