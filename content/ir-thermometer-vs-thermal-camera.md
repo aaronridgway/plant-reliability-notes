@@ -41,6 +41,14 @@ You also have to aim at the right spot. In a switchboard with dozens of terminat
 - **Laser sighting** that shows the measured area, not just the centre.
 - **Min, max and hold functions** for route work.
 
+## Where to compare models
+
+Prices and models change often, so compare current options from reputable makers. These are affiliate links to Amazon AU search results, not endorsements of a specific model:
+
+- [Infrared thermometers](https://www.amazon.com.au/s?k=infrared+thermometer+industrial&tag=plantreliabil-22)
+- [Handheld thermal imaging cameras](https://www.amazon.com.au/s?k=thermal+imaging+camera&tag=plantreliabil-22)
+- [Smartphone thermal camera attachments](https://www.amazon.com.au/s?k=thermal+camera+smartphone&tag=plantreliabil-22) (fine for mechanical checks, limited for electrical work)
+
 ## A practical recommendation
 
 - **Plants with no thermography at all:** buy a reputable spot thermometer for routes, and contract an annual electrical thermography survey from a certified thermographer. Insurers often ask for one anyway.

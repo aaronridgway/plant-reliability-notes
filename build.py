@@ -58,7 +58,7 @@ def rewrite_links(h):
         url = m.group(1)
         if url.startswith("/") or url.startswith("#"):
             return m.group(0)
-        rel = "noopener"
+        rel = "sponsored noopener" if "amazon.com.au" in url else "noopener"
         for k, v in AFF.items():
             if url.startswith(k):
                 url, rel = v, "sponsored noopener"

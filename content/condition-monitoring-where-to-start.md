@@ -42,12 +42,12 @@ A condition monitoring tool used "when we think of it" finds very little. To get
 
 ## What to buy to get started
 
-If you're building in-house capability, these are the categories to look at. Compare current models from reputable makers (Fluke, FLIR, SKF, UE Systems and others) against your assets and budget.
+If you're building in-house capability, these are the categories to look at. Compare current models from reputable makers (Fluke, FLIR, SKF, UE Systems and others) against your assets and budget. The Amazon links below are affiliate links to search results, not endorsements of a specific model.
 
-- **Handheld thermal camera.** Look for enough resolution to see individual terminals in a switchboard from a safe distance. Very low resolution cameras are fine for finding a hot motor but poor for electrical work.
-- **Airborne ultrasound detector** with headphones and a contact probe, for leaks and bearing checks.
-- **Basic vibration meter or pen** that gives overall velocity readings, for trending between contractor routes.
-- **Oil sample kits and pumps** from your lab of choice.
+- **Handheld thermal camera** ([browse on Amazon AU](https://www.amazon.com.au/s?k=thermal+imaging+camera&tag=plantreliabil-22)). Look for enough resolution to see individual terminals in a switchboard from a safe distance. Very low resolution cameras are fine for finding a hot motor but poor for electrical work.
+- **Airborne ultrasound detector** ([browse on Amazon AU](https://www.amazon.com.au/s?k=ultrasonic+leak+detector&tag=plantreliabil-22)) with headphones and a contact probe, for leaks and bearing checks.
+- **Basic vibration meter or pen** ([browse on Amazon AU](https://www.amazon.com.au/s?k=vibration+meter&tag=plantreliabil-22)) that gives overall velocity readings, for trending between contractor routes.
+- **Oil sample kits and pumps** from your lab of choice. Hand vacuum sampling pumps are also sold separately ([browse on Amazon AU](https://www.amazon.com.au/s?k=oil+sampling+vacuum+pump&tag=plantreliabil-22)).
 
 We cover the thermography choice in more detail in [IR thermometer vs thermal camera for maintenance](/ir-thermometer-vs-thermal-camera/).
 
