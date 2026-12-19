@@ -28,6 +28,8 @@ Maintenance teams are often measured on a long list of KPIs that nobody acts on.
 
 See [MTBF and MTTR](/mtbf-mttr-how-to-calculate/) and [how to calculate OEE](/how-to-calculate-oee/) for the details.
 
+Want to see how your numbers stack up? Our free [maintenance benchmark tool](/maintenance-benchmark/) rates up to 8 of these KPIs against published targets and tells you which one to fix first.
+
 ## What good looks like
 
 Benchmarks vary widely by industry and source, so use them as direction rather than targets:
