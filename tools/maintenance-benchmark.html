@@ -119,7 +119,7 @@ document.getElementById('go').addEventListener('click',function(){
  M.forEach(function(m){var v=val(m.id);body+=m.name+': '+(v===null?'-':(m.sel?CMMSL[v]:v))+'\n'});
  body+='Score: '+score+'/100 ('+n+' KPIs)\n\nI agree to these numbers being used, anonymously and only in aggregate, for the AU/NZ maintenance benchmark. Please send me the report when it is published.\n';
  var href='mailto:admin@ridgwayresilience.com?subject='+encodeURIComponent('Maintenance benchmark submission')+'&body='+encodeURIComponent(body);
- h+='<h2>Add your numbers to the AU/NZ benchmark</h2><p>Opens your email app with the numbers below filled in. Nothing is sent until you press send. Edit out anything you'd rather not share. If you only want the report and don't want your numbers included, say so in the email.</p>';
+ h+='<h2>Add your numbers to the AU/NZ benchmark</h2><p>Opens your email app with the numbers below filled in. Nothing is sent until you press send. Edit out anything you would rather not share. If you only want the report and do not want your numbers included, say so in the email.</p>';
  h+='<a class="btnlink" href="'+href+'">Email my numbers</a><button type="button" class="alt" id="cp">Copy my numbers</button>';
  h+='<p class="src">No email app? Copy the text and send it to admin@ridgwayresilience.com.</p><pre id="pre">'+esc(body)+'</pre>';
  r.innerHTML=h;
