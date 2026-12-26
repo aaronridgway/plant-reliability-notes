@@ -113,7 +113,7 @@ document.getElementById('go').addEventListener('click',function(){
  if(missing.length>=3)h+='<p><strong>You left '+missing.length+' KPIs blank</strong> ('+missing.join(', ')+'). Plants that can\'t measure these usually can\'t manage them yet. Pick two to start tracking this month.</p>';
  if(worst&&worst.b<3)h+='<div class="cta"><strong>Fix first: '+worst.m.name+'.</strong> '+worst.m.fix+' Read: <a href="'+worst.m.link[0]+'">'+worst.m.link[1]+'</a>.</div>';
  else h+='<div class="cta"><strong>Everything you entered meets the target.</strong> Check the definitions match your CMMS, then look at the blanks.</div>';
- h+='<div class="cta"><strong>Want a second opinion on the numbers behind this?</strong> The <a href="https://www.ridgwayresilience.com/pm-report">PM Health Check</a> is a fixed-price review of your CMMS export by a maintenance consultant, with a written report. Or get one practical fix a week in <a href="https://ridgwayresilience.substack.com">Plant Performance Weekly</a> (free).</div>';
+ h+='<div class="cta"><strong>Want a second opinion on the numbers behind this?</strong> The <a href="https://www.ridgwayresilience.com/pm-report">maintenance data review</a> is a fixed-price review of your CMMS export by a maintenance consultant, with a written report.</div>';
  var body='Maintenance benchmark submission v1\n';
  [['Industry','ind'],['Location','reg'],['Team size','crew']].forEach(function(p){body+=p[0]+': '+(document.getElementById(p[1]).value||'-')+'\n'});
  M.forEach(function(m){var v=val(m.id);body+=m.name+': '+(v===null?'-':(m.sel?CMMSL[v]:v))+'\n'});

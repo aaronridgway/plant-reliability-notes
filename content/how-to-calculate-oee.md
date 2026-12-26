@@ -78,8 +78,6 @@ If you have a CMMS, breakdown durations should already be in your work order his
 
 ## Tools
 
-For a quick one-off check, the free [LineLog OEE calculator](https://linelog.ridgwayresilience.com/oee-calculator.html) works in the browser. To track OEE shift by shift, [LineLog](https://linelog.ridgwayresilience.com/app.html?demo=1) logs downtime and counts per line.
-
 If you'd rather not build the spreadsheet yourself, our [OEE Calculator and Loss Tree](https://ridgwayresilience.gumroad.com/l/otcgk) does the calculation per shift, rolls it up by week, and breaks the gap into the six losses with a Pareto. It's a plain Excel file with no macros, so it works on locked-down site laptops.
 
 ## Summary

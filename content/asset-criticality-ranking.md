@@ -68,10 +68,6 @@ Split the list into bands and give each a different level of care.
 
 Review the ranking every year, and whenever an asset is added, removed or changes duty.
 
-## Check where your PM program stands
-
-The [free PM program self-check (3 minutes)](https://www.ridgwayresilience.com/pm-self-check) shows where your PM program is strong and where it leaks effort.
-
 ## Template
 
 Our [PM Schedule Builder](https://ridgwayresilience.gumroad.com/l/okrkkw) includes a criticality sheet that uses this scoring and feeds the result into PM frequencies and labour loading.

@@ -69,7 +69,7 @@ Typical first moves:
 
 ## Tools
 
-Our [OEE Calculator and Loss Tree](https://ridgwayresilience.gumroad.com/l/otcgk) splits OEE into the six losses per shift and draws the Pareto for you. For live shift-by-shift tracking with stop reasons, try [LineLog](https://linelog.ridgwayresilience.com/app.html?demo=1).
+Our [OEE Calculator and Loss Tree](https://ridgwayresilience.gumroad.com/l/otcgk) splits OEE into the six losses per shift and draws the Pareto for you.
 
 ## Summary
 

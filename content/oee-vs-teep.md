@@ -56,7 +56,7 @@ Availability on its own ignores slow running, small stops and scrap. A line can 
 
 ## Tools
 
-The [OEE Calculator and Loss Tree](https://ridgwayresilience.gumroad.com/l/otcgk) calculates OEE per shift and rolls up to weekly figures. [LineLog](https://linelog.ridgwayresilience.com/app.html?demo=1) tracks OEE and stop reasons live, by line.
+The [OEE Calculator and Loss Tree](https://ridgwayresilience.gumroad.com/l/otcgk) calculates OEE per shift and rolls up to weekly figures.
 
 ## Summary
 
