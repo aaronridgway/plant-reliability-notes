@@ -66,7 +66,7 @@ Feed the lessons straight into the next shutdown's scope register so they don't 
 
 ## Template
 
-The [Shutdown and Turnaround Planning Pack](https://ridgwayresilience.gumroad.com/l/yyfoez) is an Excel pack that follows this timeline: scope register with challenge fields, job pack template, long-lead parts tracker, contractor register, daily progress tracker and a post-shutdown review.
+The [Shutdown and Turnaround Planning Pack](https://ridgwayresilience.gumroad.com/l/yyfoez) is an Excel pack that follows this timeline: scope register, Gantt chart, isolations, readiness checklist, and daily report.
 
 ## Summary
 
