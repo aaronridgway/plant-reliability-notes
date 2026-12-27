@@ -65,6 +65,10 @@ Look after insurance spares: rotate motor shafts, keep bearings dry, and record 
 
 Recalculate min and max for regular parts every six to twelve months, and whenever a lead time changes. A CMMS with inventory can apply the reorder points automatically. See [choosing a CMMS](/choosing-a-cmms-small-plant/).
 
+## Template
+
+Our [Critical Spares and Min/Max Calculator](https://ridgwayresilience.gumroad.com/l/critical-spares-min-max) is an Excel workbook for up to 400 parts. It sets min and max from usage, lead time, and a target service level, a fuller method than the simple rule above. It also marks each part as stock, insurance spare, or don't stock, and flags what to reorder. No macros.
+
 ## Summary
 
 - Split parts into regular use, critical insurance and slow moving.
